@@ -1,0 +1,2498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mechanical Engineering Role-Based Career Roadmap</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #0d47a1;
+      --secondary: #1976d2;
+      --accent: #bbdefb;
+      --light: #f5f7fa;
+      --dark: #002171;
+      --text: #263238;
+      --text-light: #546e7a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--light);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: white;
+      padding: 1rem 2rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+   .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+    .logo {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-weight: bold;
+      font-size: 1.8rem;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo::before {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: var(--secondary);
+      border-radius: 4px;
+      transform: rotate(45deg);
+      opacity: 0.3;
+    }
+
+    .logo-text {
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+
+    .logo-text span {
+      color: var(--accent);
+    }
+
+    /* Hamburger Menu */
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 0.5rem;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      transition: background-color 0.3s;
+    }
+
+    nav a:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Mobile Navigation */
+    @media (max-width: 768px) {
+      .hamburger {
+        display: block;
+      }
+      
+      nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        transform: translateY(-10px);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+      }
+      
+      nav.active {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+      }
+      
+      nav ul {
+        flex-direction: column;
+        padding: 1rem;
+        gap: 0.5rem;
+      }
+      
+      nav a {
+        display: block;
+        padding: 0.8rem 1rem;
+        border-radius: 4px;
+        border-left: 3px solid transparent;
+      }
+      
+      nav a:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        border-left: 3px solid var(--accent);
+      }
+    }
+
+    /* Main Content */
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .page-header h1 {
+      color: var(--primary);
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .page-header p {
+      color: var(--text-light);
+      font-size: 1.1rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    /* Role Cards */
+    .roles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+
+    .role-card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border-top: 4px solid var(--secondary);
+    }
+
+    .role-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+      border-top: 4px solid var(--primary);
+    }
+
+    .role-icon {
+      height: 80px;
+      background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 2.5rem;
+    }
+
+    .role-content {
+      padding: 1.5rem;
+    }
+
+    .role-content h3 {
+      color: var(--primary);
+      margin-bottom: 0.8rem;
+      font-size: 1.4rem;
+    }
+
+    .role-content p {
+      color: var(--text-light);
+      margin-bottom: 1.2rem;
+      font-size: 0.95rem;
+      min-height: 80px;
+    }
+
+    .role-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .tag {
+      background-color: var(--accent);
+      color: var(--dark);
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    /* Roadmap Details */
+    .roadmap-detail {
+      background: white;
+      border-radius: 10px;
+      padding: 2.5rem;
+      margin-bottom: 3rem;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      display: none;
+      border-left: 5px solid var(--secondary);
+    }
+
+    .roadmap-detail.active {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .roadmap-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 1rem;
+    }
+
+    .roadmap-header h2 {
+      color: var(--primary);
+      font-size: 2rem;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .close-btn {
+      background: var(--secondary);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s;
+    }
+
+    .close-btn:hover {
+      background: var(--primary);
+    }
+
+    .roadmap-section {
+      margin-bottom: 2rem;
+    }
+
+    .roadmap-section h3 {
+      color: var(--secondary);
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+      border-left: 4px solid var(--primary);
+      padding-left: 1rem;
+    }
+
+    .roadmap-section ul {
+      list-style-position: inside;
+      margin-left: 1rem;
+    }
+
+    .roadmap-section li {
+      margin-bottom: 0.7rem;
+      color: var(--text);
+    }
+
+    .roadmap-section ul ul {
+      margin-left: 2rem;
+      margin-top: 0.5rem;
+    }
+
+    .roadmap-section ul ul li {
+      color: var(--text-light);
+      font-size: 0.95rem;
+    }
+
+    .year-progression {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .year-card {
+      flex: 1;
+      min-width: 200px;
+      background: var(--light);
+      border-radius: 8px;
+      padding: 1.5rem;
+      border-top: 4px solid var(--secondary);
+      transition: transform 0.3s;
+    }
+
+    .year-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .year-card h4 {
+      color: var(--primary);
+      margin-bottom: 0.8rem;
+      font-size: 1.1rem;
+    }
+
+    .software-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .software-item {
+      background: var(--light);
+      padding: 1rem;
+      border-radius: 8px;
+      text-align: center;
+      border: 1px solid var(--accent);
+    }
+
+    /* Statistics Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      color: var(--text-light);
+      font-size: 0.9rem;
+    }
+
+    /* Highlight Box */
+    .highlight-box {
+      background: linear-gradient(135deg, var(--accent) 0%, #e3f2fd 100%);
+      border-left: 5px solid var(--primary);
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin: 2rem 0;
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+      color: white;
+      padding: 3rem 2rem 1.5rem;
+      margin-top: 4rem;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-section h3 {
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      font-size: 1.3rem;
+    }
+
+    .footer-section p {
+      color: #cccccc;
+      margin-bottom: 1rem;
+    }
+
+    .footer-section ul {
+      list-style: none;
+    }
+
+    .footer-section ul li {
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-section ul li a {
+      color: #cccccc;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-section ul li a:hover {
+      color: white;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .social-icons a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      color: white;
+      font-size: 1.2rem;
+      transition: background-color 0.3s;
+    }
+
+    .social-icons a:hover {
+      background-color: var(--secondary);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #aaaaaa;
+      font-size: 0.9rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: row;
+        padding: 1rem;
+      }
+      
+      .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+			}
+      
+      .roles-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .container {
+        padding: 0 1rem;
+      }
+      
+      .roadmap-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+      
+      .close-btn {
+        align-self: flex-end;
+      }
+      
+      .year-progression {
+        flex-direction: column;
+      }
+      
+      .page-header h1 {
+        font-size: 2rem;
+      }
+      
+      .logo-text {
+        font-size: 1.5rem;
+      }
+      
+     <!--  .logo {
+        width: 45px;
+        height: 45px;
+        font-size: 1.5rem;
+      } -->
+	  .logo-placeholder {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-blue);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            padding: 3px;
+        }
+
+        .logo-placeholder span {
+            font-size: px;
+            font-weight: bold;
+            color: white;
+        }
+
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="logo-container">
+      <!-- Logo Placeholder - Replace with actual college logo -->
+            <div class="logo-placeholder">
+                <img src="rvs-logo.jpg" 
+                     alt="RVS College Logo"
+                     style="width: 75%; height: 100%; object-fit: contain;"
+                     onerror="this.onerror=null; this.style.display='none'; this.parentElement.innerHTML='<span style=\'color:white;font-weight:bold;font-size:18px\'>RVS</span>';">
+            </div>
+            <div class="college-info">
+                <h2>RVS College of Engineering</h2>
+                <div class="department">Department of Mechanical Engineering</div>
+            </div>
+    </div>
+    
+    <!-- Hamburger Button -->
+    <button class="hamburger" id="hamburger">
+      <i class="fas fa-bars"></i>
+    </button>
+    
+    <nav id="nav-menu">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#roles">Roles</a></li>
+        <li><a href="#roadmaps">Roadmaps</a></li>
+        <li><a href="#stats">Statistics</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <div class="container">
+    <div class="page-header" id="home">
+      <h1>Mechanical Engineering Role-Based Career Roadmap</h1>
+      <p>Navigate your career journey with detailed roadmaps for various mechanical engineering specializations. From design to manufacturing, robotics to energy systems - plan your path strategically.</p>
+      
+      <div class="highlight-box">
+        <h3>🎯 Perfect for First-Year Students!</h3>
+        <p>Start planning your 4-year journey today. Know what skills to develop each semester, which software to learn, and how to build a competitive profile for your dream job.</p>
+      </div>
+    </div>
+
+    <!-- Statistics Section -->
+    <div class="stats-grid" id="stats">
+      <div class="stat-card">
+        <div class="stat-number">12+</div>
+        <div class="stat-label">Specializations</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">50+</div>
+        <div class="stat-label">Software Tools</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">₹4-25L</div>
+        <div class="stat-label">Starting Salary Range</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">95%</div>
+        <div class="stat-label">Employment Rate</div>
+      </div>
+    </div>
+
+    <!-- Role Cards Grid -->
+    <div class="roles-grid" id="roles">
+      <!-- Design Engineer -->
+      <div class="role-card" data-roadmap="design">
+        <div class="role-icon">
+          <i class="fas fa-cogs"></i>
+        </div>
+        <div class="role-content">
+          <h3>Design Engineer</h3>
+          <p>Create innovative mechanical designs, develop prototypes, and optimize products for manufacturing. Work on everything from consumer products to industrial machinery.</p>
+          <div class="role-tags">
+            <span class="tag">CAD</span>
+            <span class="tag">Product Design</span>
+            <span class="tag">Simulation</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Manufacturing Engineer -->
+      <div class="role-card" data-roadmap="manufacturing">
+        <div class="role-icon">
+          <i class="fas fa-industry"></i>
+        </div>
+        <div class="role-content">
+          <h3>Manufacturing Engineer</h3>
+          <p>Optimize production processes, implement automation, ensure quality control, and improve manufacturing efficiency in various industries.</p>
+          <div class="role-tags">
+            <span class="tag">Production</span>
+            <span class="tag">Automation</span>
+            <span class="tag">Quality</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thermal Engineer -->
+      <div class="role-card" data-roadmap="thermal">
+        <div class="role-icon">
+          <i class="fas fa-fire"></i>
+        </div>
+        <div class="role-content">
+          <h3>Thermal Engineer</h3>
+          <p>Design and analyze thermal systems, HVAC, refrigeration, and heat transfer applications in automotive, aerospace, and building services.</p>
+          <div class="role-tags">
+            <span class="tag">HVAC</span>
+            <span class="tag">Heat Transfer</span>
+            <span class="tag">Energy</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Automotive Engineer -->
+      <div class="role-card" data-roadmap="automotive">
+        <div class="role-icon">
+          <i class="fas fa-car"></i>
+        </div>
+        <div class="role-content">
+          <h3>Automotive Engineer</h3>
+          <p>Design, develop, and test vehicles and components. Work in engine design, chassis, safety systems, electric vehicles, and automotive electronics.</p>
+          <div class="role-tags">
+            <span class="tag">Vehicles</span>
+            <span class="tag">EV</span>
+            <span class="tag">Testing</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Robotics Engineer -->
+      <div class="role-card" data-roadmap="robotics">
+        <div class="role-icon">
+          <i class="fas fa-robot"></i>
+        </div>
+        <div class="role-content">
+          <h3>Robotics Engineer</h3>
+          <p>Design robotic systems, develop control algorithms, program automation solutions, and integrate mechanical systems with electronics and software.</p>
+          <div class="role-tags">
+            <span class="tag">Automation</span>
+            <span class="tag">Control Systems</span>
+            <span class="tag">AI/ML</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- HVAC Engineer -->
+      <div class="role-card" data-roadmap="hvac">
+        <div class="role-icon">
+          <i class="fas fa-wind"></i>
+        </div>
+        <div class="role-content">
+          <h3>HVAC Engineer</h3>
+          <p>Design heating, ventilation, and air conditioning systems for buildings, industrial facilities, and specialized environments like data centers and hospitals.</p>
+          <div class="role-tags">
+            <span class="tag">Building Services</span>
+            <span class="tag">Energy Efficiency</span>
+            <span class="tag">Green Buildings</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Piping Engineer -->
+      <div class="role-card" data-roadmap="piping">
+        <div class="role-icon">
+          <i class="fas fa-oil-can"></i>
+        </div>
+        <div class="role-content">
+          <h3>Piping Engineer</h3>
+          <p>Design piping systems for oil & gas, chemical plants, refineries, and power plants. Ensure safety, efficiency, and compliance with industry standards.</p>
+          <div class="role-tags">
+            <span class="tag">Oil & Gas</span>
+            <span class="tag">Process Plants</span>
+            <span class="tag">ASME Codes</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quality Engineer -->
+      <div class="role-card" data-roadmap="quality">
+        <div class="role-icon">
+          <i class="fas fa-clipboard-check"></i>
+        </div>
+        <div class="role-content">
+          <h3>Quality Engineer</h3>
+          <p>Implement quality control systems, conduct inspections, analyze defects, and ensure products meet specifications and regulatory requirements.</p>
+          <div class="role-tags">
+            <span class="tag">Six Sigma</span>
+            <span class="tag">Lean</span>
+            <span class="tag">Inspection</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project Engineer -->
+      <div class="role-card" data-roadmap="project">
+        <div class="role-icon">
+          <i class="fas fa-tasks"></i>
+        </div>
+        <div class="role-content">
+          <h3>Project Engineer</h3>
+          <p>Manage engineering projects from conception to completion, coordinate teams, manage budgets and timelines, and ensure project objectives are met.</p>
+          <div class="role-tags">
+            <span class="tag">Management</span>
+            <span class="tag">Planning</span>
+            <span class="tag">Coordination</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- R&D Engineer -->
+      <div class="role-card" data-roadmap="rd">
+        <div class="role-icon">
+          <i class="fas fa-flask"></i>
+        </div>
+        <div class="role-content">
+          <h3>R&D Engineer</h3>
+          <p>Conduct research, develop new technologies, innovate products, and solve complex engineering problems in advanced engineering domains.</p>
+          <div class="role-tags">
+            <span class="tag">Research</span>
+            <span class="tag">Innovation</span>
+            <span class="tag">Prototyping</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Maintenance Engineer -->
+      <div class="role-card" data-roadmap="maintenance">
+        <div class="role-icon">
+          <i class="fas fa-tools"></i>
+        </div>
+        <div class="role-content">
+          <h3>Maintenance Engineer</h3>
+          <p>Ensure equipment reliability, implement preventive maintenance programs, troubleshoot breakdowns, and optimize plant maintenance strategies.</p>
+          <div class="role-tags">
+            <span class="tag">Reliability</span>
+            <span class="tag">Troubleshooting</span>
+            <span class="tag">Predictive Maintenance</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Government/PSU Roles -->
+      <div class="role-card" data-roadmap="govt">
+        <div class="role-icon">
+          <i class="fas fa-landmark"></i>
+        </div>
+        <div class="role-content">
+          <h3>Government/PSU Roles</h3>
+          <p>Career opportunities in public sector undertakings, defense organizations, railways, and government engineering services with job security and benefits.</p>
+          <div class="role-tags">
+            <span class="tag">GATE</span>
+            <span class="tag">PSU</span>
+            <span class="tag">Job Security</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Roadmap Details -->
+    <div id="roadmaps">
+      
+      <!-- Design Engineer Roadmap -->
+      <div class="roadmap-detail" id="design-roadmap">
+        <div class="roadmap-header">
+          <h2>Design Engineer Career Roadmap</h2>
+          <button class="close-btn"><i class="fas fa-times"></i></button>
+        </div>
+        
+        <div class="roadmap-section">
+          <h3>Core Technical Foundation</h3>
+          <ul>
+            <li><strong>Engineering Mechanics</strong>
+              <ul>
+                <li>Statics: Force systems, equilibrium, truss analysis</li>
+                <li>Dynamics: Kinematics, kinetics, vibration basics</li>
+                <li>Strength of materials: Stress, strain, bending, torsion</li>
+              </ul>
+            </li>
+            <li><strong>Machine Design</strong>
+              <ul>
+                <li>Design of machine elements: shafts, bearings, gears</li>
+                <li>Failure theories and factor of safety</li>
+                <li>Design for manufacturing and assembly (DFMA)</li>
+              </ul>
+            </li>
+            <li><strong>Materials Science</strong>
+              <ul>
+                <li>Material properties and selection criteria</li>
+                <li>Metals, polymers, composites, ceramics</li>
+                <li>Heat treatment and material processing</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>CAD/CAM/CAE Skills</h3>
+          <div class="software-list">
+            <div class="software-item">
+              <h4>SolidWorks</h4>
+              <p>3D Modeling, Assemblies, Drawings</p>
+            </div>
+            <div class="software-item">
+              <h4>CATIA</h4>
+              <p>Advanced Surface Modeling</p>
+            </div>
+            <div class="software-item">
+              <h4>AutoCAD</h4>
+              <p>2D Drafting, Technical Drawings</p>
+            </div>
+            <div class="software-item">
+              <h4>ANSYS</h4>
+              <p>FEA Analysis, Simulation</p>
+            </div>
+            <div class="software-item">
+              <h4>Creo/Pro-E</h4>
+              <p>Parametric Modeling</p>
+            </div>
+            <div class="software-item">
+              <h4>NX CAD</h4>
+              <p>Integrated CAD/CAM/CAE</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>Year-wise Progression</h3>
+          <div class="year-progression">
+            <div class="year-card">
+              <h4>Year 1-2: Foundation</h4>
+              <ul>
+                <li>Engineering drawing fundamentals</li>
+                <li>Basic CAD (AutoCAD 2D)</li>
+                <li>Mechanics and materials</li>
+                <li>Mathematics for engineers</li>
+              </ul>
+            </div>
+            <div class="year-card">
+              <h4>Year 2-3: Specialization</h4>
+              <ul>
+                <li>Advanced CAD (SolidWorks/CATIA)</li>
+                <li>Machine design courses</li>
+                <li>GD&T training</li>
+                <li>FEA basics</li>
+              </ul>
+            </div>
+            <div class="year-card">
+              <h4>Year 4: Professional Prep</h4>
+              <ul>
+                <li>Industry internships</li>
+                <li>Portfolio development</li>
+                <li>Certifications (CSWP, etc.)</li>
+                <li>Project management basics</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>Industry Certifications</h3>
+          <ul>
+            <li>CSWP (Certified SolidWorks Professional)</li>
+            <li>CATIA Certified Professional</li>
+            <li>ANSYS Certified Associate</li>
+            <li>GD&T Professional Certification</li>
+            <li>Autodesk Certified Professional</li>
+          </ul>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>Career Opportunities</h3>
+          <ul>
+            <li><strong>Industries:</strong> Automotive, Aerospace, Consumer Goods, Industrial Equipment</li>
+            <li><strong>Roles:</strong> Product Design Engineer, CAD Engineer, Design Analyst, R&D Engineer</li>
+            <li><strong>Salary Range:</strong> ₹4-12 LPA (Entry), ₹10-25 LPA (Experienced)</li>
+            <li><strong>Top Recruiters:</strong> Tata Motors, Mahindra, Siemens, Bosch, L&T, Hero MotoCorp</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Manufacturing Engineer Roadmap -->
+      <div class="roadmap-detail" id="manufacturing-roadmap">
+        <div class="roadmap-header">
+          <h2>Manufacturing Engineer Career Roadmap</h2>
+          <button class="close-btn"><i class="fas fa-times"></i></button>
+        </div>
+        
+        <div class="roadmap-section">
+          <h3>Core Manufacturing Processes</h3>
+          <ul>
+            <li><strong>Traditional Processes</strong>
+              <ul>
+                <li>Casting, molding, and forming processes</li>
+                <li>Machining: Turning, milling, drilling, grinding</li>
+                <li>Joining: Welding, brazing, soldering, adhesive bonding</li>
+              </ul>
+            </li>
+            <li><strong>Advanced Manufacturing</strong>
+              <ul>
+                <li>CNC programming and operation</li>
+                <li>Additive manufacturing (3D printing)</li>
+                <li>Precision engineering and micro-manufacturing</li>
+              </ul>
+            </li>
+            <li><strong>Production Systems</strong>
+              <ul>
+                <li>Assembly line design and balancing</li>
+                <li>Material handling systems</li>
+                <li>Plant layout and facility planning</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>Key Skill Areas</h3>
+          <ul>
+            <li><strong>Quality Management</strong>
+              <ul>
+                <li>Statistical Process Control (SPC)</li>
+                <li>Six Sigma methodologies</li>
+                <li>Quality assurance systems</li>
+              </ul>
+            </li>
+            <li><strong>Lean Manufacturing</strong>
+              <ul>
+                <li>Value stream mapping</li>
+                <li>Kaizen and continuous improvement</li>
+                <li>5S workplace organization</li>
+              </ul>
+            </li>
+            <li><strong>Automation & Robotics</strong>
+              <ul>
+                <li>PLC programming</li>
+                <li>Industrial robotics</li>
+                <li>Automated inspection systems</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>Software Proficiency</h3>
+          <div class="software-list">
+            <div class="software-item">
+              <h4>AutoCAD</h4>
+              <p>Plant Layout, Tool Design</p>
+            </div>
+            <div class="software-item">
+              <h4>SolidWorks</h4>
+              <p>Fixtures & Tooling Design</p>
+            </div>
+            <div class="software-item">
+              <h4>MasterCAM</h4>
+              <p>CNC Programming</p>
+            </div>
+            <div class="software-item">
+              <h4>DELMIA</h4>
+              <p>Manufacturing Simulation</p>
+            </div>
+            <div class="software-item">
+              <h4>Siemens NX</h4>
+              <p>CAD/CAM Integration</p>
+            </div>
+            <div class="software-item">
+              <h4>Minitab</h4>
+              <p>Statistical Analysis</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>Career Path</h3>
+          <div class="year-progression">
+            <div class="year-card">
+              <h4>Manufacturing Engineer (0-3 years)</h4>
+              <ul>
+                <li>Process documentation</li>
+                <li>Quality control implementation</li>
+                <li>Shop floor supervision</li>
+                <li>Lean projects participation</li>
+              </ul>
+            </div>
+            <div class="year-card">
+              <h4>Senior Manufacturing Engineer (3-8 years)</h4>
+              <ul>
+                <li>Process optimization</li>
+                <li>New product introduction</li>
+                <li>Automation projects</li>
+                <li>Team leadership</li>
+              </ul>
+            </div>
+            <div class="year-card">
+              <h4>Manufacturing Manager (8+ years)</h4>
+              <ul>
+                <li>Plant operations management</li>
+                <li>Strategic planning</li>
+                <li>Budget management</li>
+                <li>Policy development</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thermal Engineer Roadmap -->
+      <div class="roadmap-detail" id="thermal-roadmap">
+        <div class="roadmap-header">
+          <h2>Thermal Engineer Career Roadmap</h2>
+          <button class="close-btn"><i class="fas fa-times"></i></button>
+        </div>
+        
+        <div class="roadmap-section">
+          <h3>Core Thermal Sciences</h3>
+          <ul>
+            <li><strong>Heat Transfer Fundamentals</strong>
+              <ul>
+                <li>Conduction, convection, radiation</li>
+                <li>Heat exchangers design and analysis</li>
+                <li>Thermal insulation systems</li>
+              </ul>
+            </li>
+            <li><strong>Thermodynamics</strong>
+              <ul>
+                <li>Laws of thermodynamics</li>
+                <li>Power cycles (Rankine, Brayton, etc.)</li>
+                <li>Refrigeration cycles</li>
+              </ul>
+            </li>
+            <li><strong>Fluid Mechanics</strong>
+              <ul>
+                <li>Flow analysis in pipes and ducts</li>
+                <li>Pump and fan selection</li>
+                <li>Computational Fluid Dynamics (CFD)</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>Specialization Areas</h3>
+          <ul>
+            <li><strong>HVAC Systems</strong>
+              <ul>
+                <li>Building heating and cooling load calculations</li>
+                <li>Duct design and air distribution</li>
+                <li>Energy efficient system design</li>
+              </ul>
+            </li>
+            <li><strong>Refrigeration Systems</strong>
+              <ul>
+                <li>Commercial and industrial refrigeration</li>
+                <li>Cold chain logistics</li>
+                <li>Cryogenic systems</li>
+              </ul>
+            </li>
+            <li><strong>Energy Systems</strong>
+              <ul>
+                <li>Combustion engineering</li>
+                <li>Boiler and turbine systems</li>
+                <li>Renewable energy thermal systems</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>Software Tools</h3>
+          <div class="software-list">
+            <div class="software-item">
+              <h4>ANSYS Fluent</h4>
+              <p>CFD Analysis</p>
+            </div>
+            <div class="software-item">
+              <h4>AutoCAD MEP</h4>
+              <p>HVAC Drawings</p>
+            </div>
+            <div class="software-item">
+              <h4>HAP</h4>
+              <p>Load Calculations</p>
+            </div>
+            <div class="software-item">
+              <h4>Revit MEP</h4>
+              <p>BIM for MEP</p>
+            </div>
+            <div class="software-item">
+              <h4>EnergyPlus</h4>
+              <p>Building Energy Simulation</p>
+            </div>
+            <div class="software-item">
+              <h4>MATLAB</h4>
+              <p>Thermal System Modeling</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>Certifications</h3>
+          <ul>
+            <li>LEED Green Associate</li>
+            <li>Certified Energy Manager (CEM)</li>
+            <li>HVAC Designer Certification</li>
+            <li>ASHRAE Certifications</li>
+            <li>Six Sigma Green Belt</li>
+          </ul>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>Career Opportunities</h3>
+          <ul>
+            <li><strong>Industries:</strong> HVAC Contractors, MEP Consultancies, Energy Companies, Automotive, Aerospace</li>
+            <li><strong>Roles:</strong> Thermal Analyst, HVAC Engineer, Energy Consultant, Refrigeration Engineer</li>
+            <li><strong>Salary Range:</strong> ₹3.5-10 LPA (Entry), ₹8-20 LPA (Experienced)</li>
+            <li><strong>Top Recruiters:</strong> Voltas, Blue Star, Daikin, Thermax, Siemens, Honeywell</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Automotive Engineer Roadmap -->
+      <div class="roadmap-detail" id="automotive-roadmap">
+        <div class="roadmap-header">
+          <h2>Automotive Engineer Career Roadmap</h2>
+          <button class="close-btn"><i class="fas fa-times"></i></button>
+        </div>
+        
+        <div class="roadmap-section">
+          <h3>Automotive Systems Knowledge</h3>
+          <ul>
+            <li><strong>Vehicle Dynamics</strong>
+              <ul>
+                <li>Suspension design and analysis</li>
+                <li>Steering systems</li>
+                <li>Braking systems (ABS, ESC)</li>
+              </ul>
+            </li>
+            <li><strong>Powertrain Engineering</strong>
+              <ul>
+                <li>Internal combustion engines</li>
+                <li>Transmission systems</li>
+                <li>Electric vehicle powertrains</li>
+              </ul>
+            </li>
+            <li><strong>Vehicle Electronics</strong>
+              <ul>
+                <li>Automotive sensors and actuators</li>
+                <li>Embedded systems in vehicles</li>
+                <li>Connected car technologies</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>EV & Hybrid Technologies</h3>
+          <ul>
+            <li><strong>Battery Technology</strong>
+              <ul>
+                <li>Battery chemistry and management systems</li>
+                <li>Charging infrastructure</li>
+                <li>Thermal management of batteries</li>
+              </ul>
+            </li>
+            <li><strong>Electric Motors</strong>
+              <ul>
+                <li>Motor types and selection</li>
+                <li>Power electronics</li>
+                <li>Motor controllers</li>
+              </ul>
+            </li>
+            <li><strong>Hybrid Systems</strong>
+              <ul>
+                <li>Series and parallel hybrid architectures</li>
+                <li>Energy management strategies</li>
+                <li>Regenerative braking systems</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>Automotive Software</h3>
+          <div class="software-list">
+            <div class="software-item">
+              <h4>CATIA</h4>
+              <p>Automotive Design</p>
+            </div>
+            <div class="software-item">
+              <h4>ANSYS</h4>
+              <p>Crash & Safety Analysis</p>
+            </div>
+            <div class="software-item">
+              <h4>MATLAB/Simulink</h4>
+              <p>System Modeling</p>
+            </div>
+            <div class="software-item">
+              <h4>Adams Car</h4>
+              <p>Vehicle Dynamics</p>
+            </div>
+            <div class="software-item">
+              <h4>GT-SUITE</h4>
+              <p>Engine Simulation</p>
+            </div>
+            <div class="software-item">
+              <h4>SolidWorks</h4>
+              <p>Component Design</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>Industry Standards</h3>
+          <ul>
+            <li>ISO/TS 16949 (Automotive Quality)</li>
+            <li>SAE Standards</li>
+            <li>AIS (Automotive Indian Standards)</li>
+            <li>Euro/BSI Standards</li>
+            <li>Federal Motor Vehicle Safety Standards</li>
+          </ul>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>Career Progression</h3>
+          <div class="year-progression">
+            <div class="year-card">
+              <h4>Graduate Engineer Trainee (0-1 year)</h4>
+              <ul>
+                <li>Rotational training in departments</li>
+                <li>Basic design and testing</li>
+                <li>Software training</li>
+                <li>Industry orientation</li>
+              </ul>
+            </div>
+            <div class="year-card">
+              <h4>Design/Development Engineer (1-4 years)</h4>
+              <ul>
+                <li>Component/system design</li>
+                <li>Testing and validation</li>
+                <li>Supplier coordination</li>
+                <li>Cost optimization</li>
+              </ul>
+            </div>
+            <div class="year-card">
+              <h4>Senior Engineer/Team Lead (4-8 years)</h4>
+              <ul>
+                <li>Project leadership</li>
+                <li>Technical mentoring</li>
+                <li>Advanced problem-solving</li>
+                <li>Customer interaction</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Robotics Engineer Roadmap -->
+      <div class="roadmap-detail" id="robotics-roadmap">
+        <div class="roadmap-header">
+          <h2>Robotics Engineer Career Roadmap</h2>
+          <button class="close-btn"><i class="fas fa-times"></i></button>
+        </div>
+        
+        <div class="roadmap-section">
+          <h3>Robotics Core Concepts</h3>
+          <ul>
+            <li><strong>Robotic Mechanics</strong>
+              <ul>
+                <li>Forward and inverse kinematics</li>
+                <li>Dynamics of robotic manipulators</li>
+                <li>End-effector design</li>
+              </ul>
+            </li>
+            <li><strong>Control Systems</strong>
+              <ul>
+                <li>PID control implementation</li>
+                <li>Motion planning algorithms</li>
+                <li>Sensor integration and filtering</li>
+              </ul>
+            </li>
+            <li><strong>Mechatronics Integration</strong>
+              <ul>
+                <li>Actuator selection and sizing</li>
+                <li>Sensor technology (vision, force, proximity)</li>
+                <li>Embedded systems programming</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>Programming & AI Skills</h3>
+          <ul>
+            <li><strong>Robotics Programming</strong>
+              <ul>
+                <li>ROS (Robot Operating System)</li>
+                <li>Python for robotics</li>
+                <li>C++ for real-time control</li>
+              </ul>
+            </li>
+            <li><strong>Computer Vision</strong>
+              <ul>
+                <li>OpenCV programming</li>
+                <li>Object detection and recognition</li>
+                <li>3D vision and point cloud processing</li>
+              </ul>
+            </li>
+            <li><strong>Machine Learning for Robotics</strong>
+              <ul>
+                <li>Reinforcement learning for control</li>
+                <li>Neural networks for perception</li>
+                <li>Path planning with AI</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>Software & Tools</h3>
+          <div class="software-list">
+            <div class="software-item">
+              <h4>ROS/ROS2</h4>
+              <p>Robotics Framework</p>
+            </div>
+            <div class="software-item">
+              <h4>MATLAB</h4>
+              <p>Control System Design</p>
+            </div>
+            <div class="software-item">
+              <h4>SolidWorks</h4>
+              <p>Robot Design</p>
+            </div>
+            <div class="software-item">
+              <h4>Gazebo</h4>
+              <p>Robot Simulation</p>
+            </div>
+            <div class="software-item">
+              <h4>OpenCV</h4>
+              <p>Computer Vision</p>
+            </div>
+            <div class="software-item">
+              <h4>Python</h4>
+              <p>AI/ML Implementation</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>Application Areas</h3>
+          <ul>
+            <li><strong>Industrial Robotics</strong>: Automation, welding, painting, assembly</li>
+            <li><strong>Service Robotics</strong>: Healthcare, hospitality, domestic</li>
+            <li><strong>Mobile Robotics</strong>: AGVs, drones, autonomous vehicles</li>
+            <li><strong>Medical Robotics</strong>: Surgical robots, rehabilitation devices</li>
+            <li><strong>Defense Robotics</strong>: Surveillance, bomb disposal, reconnaissance</li>
+          </ul>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>Career Path</h3>
+          <div class="year-progression">
+            <div class="year-card">
+              <h4>Robotics Engineer (0-3 years)</h4>
+              <ul>
+                <li>Robot programming</li>
+                <li>System integration</li>
+                <li>Troubleshooting</li>
+                <li>Documentation</li>
+              </ul>
+            </div>
+            <div class="year-card">
+              <h4>Senior Robotics Engineer (3-7 years)</h4>
+              <ul>
+                <li>System architecture design</li>
+                <li>Advanced algorithm development</li>
+                <li>Project management</li>
+                <li>Team mentoring</li>
+              </ul>
+            </div>
+            <div class="year-card">
+              <h4>Robotics Lead/Manager (7+ years)</h4>
+              <ul>
+                <li>Technical strategy</li>
+                <li>Business development</li>
+                <li>Innovation leadership</li>
+                <li>Cross-functional coordination</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HVAC Engineer Roadmap -->
+      <div class="roadmap-detail" id="hvac-roadmap">
+        <div class="roadmap-header">
+          <h2>HVAC Engineer Career Roadmap</h2>
+          <button class="close-btn"><i class="fas fa-times"></i></button>
+        </div>
+        
+        <div class="roadmap-section">
+          <h3>Core HVAC Systems</h3>
+          <ul>
+            <li><strong>Heating Systems</strong>
+              <ul>
+                <li>Boilers and furnaces</li>
+                <li>Heat pumps and geothermal systems</li>
+                <li>District heating systems</li>
+              </ul>
+            </li>
+            <li><strong>Ventilation Systems</strong>
+              <ul>
+                <li>Natural and mechanical ventilation</li>
+                <li>Air handling units (AHUs)</li>
+                <li>Duct design and air distribution</li>
+              </ul>
+            </li>
+            <li><strong>Air Conditioning</strong>
+              <ul>
+                <li>Window, split, and centralized AC systems</li>
+                <li>Chiller plants and cooling towers</li>
+                <li>VRF/VRV systems</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>Design Principles</h3>
+          <ul>
+            <li><strong>Load Calculations</strong>
+              <ul>
+                <li>Manual J calculations</li>
+                <li>CLTD/CLF method</li>
+                <li>Software-based load analysis</li>
+              </ul>
+            </li>
+            <li><strong>Psychrometrics</strong>
+              <ul>
+                <li>Psychrometric chart analysis</li>
+                <li>Air mixing and conditioning processes</li>
+                <li>Humidity control strategies</li>
+              </ul>
+            </li>
+            <li><strong>Energy Efficiency</strong>
+              <ul>
+                <li>Energy recovery ventilators</li>
+                <li>Variable speed drives</li>
+                <li>Building automation systems</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>Software Skills</h3>
+          <div class="software-list">
+            <div class="software-item">
+              <h4>Revit MEP</h4>
+              <p>BIM Modeling</p>
+            </div>
+            <div class="software-item">
+              <h4>AutoCAD MEP</h4>
+              <p>2D Drafting</p>
+            </div>
+            <div class="software-item">
+              <h4>Carrier HAP</h4>
+              <p>Load Calculation</p>
+            </div>
+            <div class="software-item">
+              <h4>Trace 700</h4>
+              <p>Energy Analysis</p>
+            </div>
+            <div class="software-item">
+              <h4>Design Builder</h4>
+              <p>Building Simulation</p>
+            </div>
+            <div class="software-item">
+              <h4>MS Excel</h4>
+              <p>Calculations & Reports</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>Certifications</h3>
+          <ul>
+            <li>LEED Green Associate/AP</li>
+            <li>Certified HVAC Designer (ASHRAE)</li>
+            <li>Energy Manager (BEE Certified)</li>
+            <li>IGBC Accredited Professional</li>
+            <li>PMI Project Management Professional</li>
+          </ul>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>Industry Sectors</h3>
+          <ul>
+            <li><strong>Commercial:</strong> Offices, Malls, Hotels, Hospitals</li>
+            <li><strong>Industrial:</strong> Manufacturing plants, Clean rooms</li>
+            <li><strong>Institutional:</strong> Schools, Universities, Government buildings</li>
+            <li><strong>Residential:</strong> High-rise apartments, Villas, Townships</li>
+            <li><strong>Specialized:</strong> Data centers, Laboratories, Museums</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Piping Engineer Roadmap -->
+      <div class="roadmap-detail" id="piping-roadmap">
+        <div class="roadmap-header">
+          <h2>Piping Engineer Career Roadmap</h2>
+          <button class="close-btn"><i class="fas fa-times"></i></button>
+        </div>
+        
+        <div class="roadmap-section">
+          <h3>Piping Design Fundamentals</h3>
+          <ul>
+            <li><strong>Piping Components</strong>
+              <ul>
+                <li>Pipes, fittings, flanges, valves</li>
+                <li>Supports and hangers</li>
+                <li>Insulation and painting</li>
+              </ul>
+            </li>
+            <li><strong>Design Codes & Standards</strong>
+              <ul>
+                <li>ASME B31.1 & B31.3</li>
+                <li>API standards</li>
+                <li>ANSI standards</li>
+                <li>Indian standards (IS, OISD)</li>
+              </ul>
+            </li>
+            <li><strong>Material Selection</strong>
+              <ul>
+                <li>Carbon steel, stainless steel, alloys</li>
+                <li>Plastic and composite pipes</li>
+                <li>Corrosion considerations</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>Stress Analysis</h3>
+          <ul>
+            <li><strong>Static Analysis</strong>
+              <ul>
+                <li>Sustained loads calculation</li>
+                <li>Thermal expansion analysis</li>
+                <li>Wind and seismic loads</li>
+              </ul>
+            </li>
+            <li><strong>Dynamic Analysis</strong>
+              <ul>
+                <li>Water hammer analysis</li>
+                <li>Pulsation and vibration</li>
+                <li>Seismic response analysis</li>
+              </ul>
+            </li>
+            <li><strong>Software Analysis</strong>
+              <ul>
+                <li>CAESAR II fundamentals</li>
+                <li>AutoPIPE basics</li>
+                <li>Hand calculation methods</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>Software Proficiency</h3>
+          <div class="software-list">
+            <div class="software-item">
+              <h4>AutoCAD Plant 3D</h4>
+              <p>3D Piping Design</p>
+            </div>
+            <div class="software-item">
+              <h4>SP3D</h4>
+              <p>Smart Plant 3D</p>
+            </div>
+            <div class="software-item">
+              <h4>PDMS</h4>
+              <p>Plant Design Management</p>
+            </div>
+            <div class="software-item">
+              <h4>CAESAR II</h4>
+              <p>Stress Analysis</p>
+            </div>
+            <div class="software-item">
+              <h4>MicroStation</h4>
+              <p>2D Drafting</p>
+            </div>
+            <div class="software-item">
+              <h4>Navisworks</h4>
+              <p>Clash Detection</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>Industry Applications</h3>
+          <ul>
+            <li><strong>Oil & Gas</strong>: Refineries, Petrochemical plants, Offshore platforms</li>
+            <li><strong>Power Plants</strong>: Thermal, Nuclear, Combined cycle</li>
+            <li><strong>Chemical Plants</strong>: Fertilizers, Pharmaceuticals, Specialty chemicals</li>
+            <li><strong>Water & Wastewater</strong>: Treatment plants, Distribution systems</li>
+            <li><strong>Food & Beverage</strong>: Processing plants, Dairy plants</li>
+          </ul>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>Career Progression</h3>
+          <div class="year-progression">
+            <div class="year-card">
+              <h4>Piping Designer (0-3 years)</h4>
+              <ul>
+                <li>2D drafting and isometrics</li>
+                <li>Equipment layout assistance</li>
+                <li>Material take-off</li>
+                <li>Basic calculations</li>
+              </ul>
+            </div>
+            <div class="year-card">
+              <h4>Piping Engineer (3-6 years)</h4>
+              <ul>
+                <li>3D modeling and design</li>
+                <li>Stress analysis</li>
+                <li>Specification preparation</li>
+                <li>Client coordination</li>
+              </ul>
+            </div>
+            <div class="year-card">
+              <h4>Lead Piping Engineer (6+ years)</h4>
+              <ul>
+                <li>Team supervision</li>
+                <li>Design review and approval</li>
+                <li>Project management</li>
+                <li>Technical mentoring</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quality Engineer Roadmap -->
+      <div class="roadmap-detail" id="quality-roadmap">
+        <div class="roadmap-header">
+          <h2>Quality Engineer Career Roadmap</h2>
+          <button class="close-btn"><i class="fas fa-times"></i></button>
+        </div>
+        
+        <div class="roadmap-section">
+          <h3>Quality Management Systems</h3>
+          <ul>
+            <li><strong>ISO Standards</strong>
+              <ul>
+                <li>ISO 9001:2015 requirements</li>
+                <li>ISO/TS 16949 (Automotive)</li>
+                <li>ISO 14001 (Environmental)</li>
+                <li>ISO 45001 (Safety)</li>
+              </ul>
+            </li>
+            <li><strong>Quality Tools</strong>
+              <ul>
+                <li>Seven Quality Control Tools</li>
+                <li>Statistical Process Control (SPC)</li>
+                <li>Measurement System Analysis (MSA)</li>
+                <li>Failure Mode and Effects Analysis (FMEA)</li>
+              </ul>
+            </li>
+            <li><strong>Audit Processes</strong>
+              <ul>
+                <li>Internal audit procedures</li>
+                <li>Supplier audit techniques</li>
+                <li>Certification audit preparation</li>
+                <li>Corrective action systems</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>Six Sigma Methodologies</h3>
+          <ul>
+            <li><strong>DMAIC Process</strong>
+              <ul>
+                <li>Define: Project charter, VOC</li>
+                <li>Measure: Data collection, baseline</li>
+                <li>Analyze: Root cause analysis</li>
+                <li>Improve: Solution implementation</li>
+                <li>Control: Sustaining improvements</li>
+              </ul>
+            </li>
+            <li><strong>Statistical Analysis</strong>
+              <ul>
+                <li>Hypothesis testing</li>
+                <li>Regression analysis</li>
+                <li>Design of Experiments (DOE)</li>
+                <li>Process capability analysis</li>
+              </ul>
+            </li>
+            <li><strong>Lean Principles</strong>
+              <ul>
+                <li>Value stream mapping</li>
+                <li>5S workplace organization</li>
+                <li>Kaizen and continuous improvement</li>
+                <li>Just-in-Time (JIT) manufacturing</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>Software Tools</h3>
+          <div class="software-list">
+            <div class="software-item">
+              <h4>Minitab</h4>
+              <p>Statistical Analysis</p>
+            </div>
+            <div class="software-item">
+              <h4>Excel</h4>
+              <p>Data Analysis & Charts</p>
+            </div>
+            <div class="software-item">
+              <h4>QMS Software</h4>
+              <p>Document Control</p>
+            </div>
+            <div class="software-item">
+              <h4>SPC Software</h4>
+              <p>Real-time Monitoring</p>
+            </div>
+            <div class="software-item">
+              <h4>CAD</h4>
+              <p>Drawing Review</p>
+            </div>
+            <div class="software-item">
+              <h4>ERP Systems</h4>
+              <p>Quality Module</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>Certifications</h3>
+          <ul>
+            <li>Six Sigma Green Belt/Black Belt</li>
+            <li>Certified Quality Engineer (CQE)</li>
+            <li>Certified Quality Auditor (CQA)</li>
+            <li>Lead Auditor certifications (ISO)</li>
+            <li>Lean Manufacturing Certification</li>
+          </ul>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>Inspection Techniques</h3>
+          <ul>
+            <li><strong>Dimensional Inspection</strong>: CMM, Optical comparators</li>
+            <li><strong>Non-Destructive Testing</strong>: UT, RT, MT, PT, VT</li>
+            <li><strong>Surface Finish</strong>: Roughness testers, Profilometers</li>
+            <li><strong>Material Testing</strong>: Hardness, Tensile, Impact tests</li>
+            <li><strong>Calibration</strong>: Measuring instrument calibration</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Project Engineer Roadmap -->
+      <div class="roadmap-detail" id="project-roadmap">
+        <div class="roadmap-header">
+          <h2>Project Engineer Career Roadmap</h2>
+          <button class="close-btn"><i class="fas fa-times"></i></button>
+        </div>
+        
+        <div class="roadmap-section">
+          <h3>Project Management Fundamentals</h3>
+          <ul>
+            <li><strong>Project Lifecycle</strong>
+              <ul>
+                <li>Initiation: Feasibility studies, Project charter</li>
+                <li>Planning: Scope, schedule, budget, resources</li>
+                <li>Execution: Team management, quality control</li>
+                <li>Monitoring & Control: Tracking, reporting</li>
+                <li>Closure: Handover, documentation, lessons learned</li>
+              </ul>
+            </li>
+            <li><strong>Core Knowledge Areas</strong>
+              <ul>
+                <li>Scope management and WBS</li>
+                <li>Time management and scheduling</li>
+                <li>Cost estimation and control</li>
+                <li>Quality management planning</li>
+                <li>Risk identification and mitigation</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>Technical Skills</h3>
+          <ul>
+            <li><strong>Engineering Knowledge</strong>
+              <ul>
+                <li>Strong mechanical engineering fundamentals</li>
+                <li>Technical drawing interpretation</li>
+                <li>Material and process knowledge</li>
+                <li>Vendor and supplier technical evaluation</li>
+              </ul>
+            </li>
+            <li><strong>Regulatory Compliance</strong>
+              <ul>
+                <li>Industry-specific regulations</li>
+                <li>Environmental and safety standards</li>
+                <li>Local and national building codes</li>
+                <li>Permitting and approval processes</li>
+              </ul>
+            </li>
+            <li><strong>Contract Management</strong>
+              <ul>
+                <li>Contract types and terms</li>
+                <li>Change order management</li>
+                <li>Claim and dispute resolution</li>
+                <li>Payment certification</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>Software Proficiency</h3>
+          <div class="software-list">
+            <div class="software-item">
+              <h4>MS Project</h4>
+              <p>Project Scheduling</p>
+            </div>
+            <div class="software-item">
+              <h4>Primavera P6</h4>
+              <p>Advanced Scheduling</p>
+            </div>
+            <div class="software-item">
+              <h4>AutoCAD</h4>
+              <p>Drawing Review</p>
+            </div>
+            <div class="software-item">
+              <h4>MS Excel</h4>
+              <p>Budget & Tracking</p>
+            </div>
+            <div class="software-item">
+              <h4>ERP Systems</h4>
+              <p>Resource Management</p>
+            </div>
+            <div class="software-item">
+              <h4>BIM Software</h4>
+              <p>Project Coordination</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>Leadership & Soft Skills</h3>
+          <ul>
+            <li><strong>Communication Skills</strong>
+              <ul>
+                <li>Stakeholder communication</li>
+                <li>Meeting facilitation</li>
+                <li>Report writing</li>
+                <li>Presentation skills</li>
+              </ul>
+            </li>
+            <li><strong>Team Management</strong>
+              <ul>
+                <li>Team building and motivation</li>
+                <li>Conflict resolution</li>
+                <li>Performance management</li>
+                <li>Mentoring and coaching</li>
+              </ul>
+            </li>
+            <li><strong>Problem Solving</strong>
+              <ul>
+                <li>Critical thinking</li>
+                <li>Decision making under pressure</li>
+                <li>Risk assessment</li>
+                <li>Crisis management</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- R&D Engineer Roadmap -->
+      <div class="roadmap-detail" id="rd-roadmap">
+        <div class="roadmap-header">
+          <h2>R&D Engineer Career Roadmap</h2>
+          <button class="close-btn"><i class="fas fa-times"></i></button>
+        </div>
+        
+        <div class="roadmap-section">
+          <h3>Research Methodology</h3>
+          <ul>
+            <li><strong>Literature Review</strong>
+              <ul>
+                <li>Academic paper analysis</li>
+                <li>Patent research and analysis</li>
+                <li>Competitor product benchmarking</li>
+                <li>Technology trend analysis</li>
+              </ul>
+            </li>
+            <li><strong>Experimental Design</strong>
+              <ul>
+                <li>Design of Experiments (DOE)</li>
+                <li>Test plan development</li>
+                <li>Prototype development strategy</li>
+                <li>Data collection and validation</li>
+              </ul>
+            </li>
+            <li><strong>Innovation Processes</strong>
+              <ul>
+                <li>TRIZ methodology</li>
+                <li>Brainstorming techniques</li>
+                <li>Concept generation and selection</li>
+                <li>Intellectual property creation</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>Advanced Technical Skills</h3>
+          <ul>
+            <li><strong>Advanced Materials</strong>
+              <ul>
+                <li>Smart materials and composites</li>
+                <li>Nanomaterials and applications</li>
+                <li>Biomaterials and bioengineering</li>
+                <li>Material characterization techniques</li>
+              </ul>
+            </li>
+            <li><strong>Advanced Manufacturing</strong>
+              <ul>
+                <li>Additive manufacturing technologies</li>
+                <li>Micro and nano manufacturing</li>
+                <li>Industry 4.0 technologies</li>
+                <li>Digital twin development</li>
+              </ul>
+            </li>
+            <li><strong>Computational Methods</strong>
+              <ul>
+                <li>Finite Element Analysis (FEA)</li>
+                <li>Computational Fluid Dynamics (CFD)</li>
+                <li>Multiphysics simulation</li>
+                <li>Optimization algorithms</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>R&D Software Tools</h3>
+          <div class="software-list">
+            <div class="software-item">
+              <h4>MATLAB</h4>
+              <p>Algorithm Development</p>
+            </div>
+            <div class="software-item">
+              <h4>ANSYS</h4>
+              <p>Advanced Simulation</p>
+            </div>
+            <div class="software-item">
+              <h4>COMSOL</h4>
+              <p>Multiphysics Simulation</p>
+            </div>
+            <div class="software-item">
+              <h4>SolidWorks</h4>
+              <p>Concept Design</p>
+            </div>
+            <div class="software-item">
+              <h4>Python</h4>
+              <p>Data Analysis & AI</p>
+            </div>
+            <div class="software-item">
+              <h4>LabVIEW</h4>
+              <p>Test Automation</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>Innovation Management</h3>
+          <ul>
+            <li><strong>Technology Development</strong>
+              <ul>
+                <li>Technology readiness levels (TRL)</li>
+                <li>Proof of concept development</li>
+                <li>Minimum viable product (MVP)</li>
+                <li>Scalability assessment</li>
+              </ul>
+            </li>
+            <li><strong>Intellectual Property</strong>
+              <ul>
+                <li>Patent writing and filing</li>
+                <li>IP strategy development</li>
+                <li>Technology licensing</li>
+                <li>Prior art search</li>
+              </ul>
+            </li>
+            <li><strong>Commercialization</strong>
+              <ul>
+                <li>Market analysis</li>
+                <li>Business case development</li>
+                <li>Technology transfer</li>
+                <li>Startup incubation</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Maintenance Engineer Roadmap -->
+      <div class="roadmap-detail" id="maintenance-roadmap">
+        <div class="roadmap-header">
+          <h2>Maintenance Engineer Career Roadmap</h2>
+          <button class="close-btn"><i class="fas fa-times"></i></button>
+        </div>
+        
+        <div class="roadmap-section">
+          <h3>Maintenance Strategies</h3>
+          <ul>
+            <li><strong>Reactive Maintenance</strong>
+              <ul>
+                <li>Breakdown maintenance</li>
+                <li>Emergency repairs</li>
+                <li>Troubleshooting techniques</li>
+                <li>Root cause analysis</li>
+              </ul>
+            </li>
+            <li><strong>Preventive Maintenance</strong>
+              <ul>
+                <li>Time-based maintenance</li>
+                <li>Usage-based maintenance</li>
+                <li>Checklist development</li>
+                <li>Maintenance scheduling</li>
+              </ul>
+            </li>
+            <li><strong>Predictive Maintenance</strong>
+              <ul>
+                <li>Condition monitoring techniques</li>
+                <li>Vibration analysis</li>
+                <li>Thermography</li>
+                <li>Oil analysis</li>
+                <li>Acoustic emission</li>
+              </ul>
+            </li>
+            <li><strong>Reliability-Centered Maintenance</strong>
+              <ul>
+                <li>Failure modes analysis</li>
+                <li>Criticality analysis</li>
+                <li>Maintenance task optimization</li>
+                <li>Life cycle cost analysis</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>Equipment Knowledge</h3>
+          <ul>
+            <li><strong>Rotating Equipment</strong>
+              <ul>
+                <li>Pumps and compressors</li>
+                <li>Turbines and generators</li>
+                <li>Fans and blowers</li>
+                <li>Bearings and seals</li>
+              </ul>
+            </li>
+            <li><strong>Static Equipment</strong>
+              <ul>
+                <li>Pressure vessels and tanks</li>
+                <li>Heat exchangers</li>
+                <li>Piping systems</li>
+                <li>Structural elements</li>
+              </ul>
+            </li>
+            <li><strong>Electrical Systems</strong>
+              <ul>
+                <li>Motors and drives</li>
+                <li>Switchgear and transformers</li>
+                <li>Control systems</li>
+                <li>Instrumentation</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>Maintenance Management Systems</h3>
+          <div class="software-list">
+            <div class="software-item">
+              <h4>CMMS</h4>
+              <p>Computerized Maintenance</p>
+            </div>
+            <div class="software-item">
+              <h4>EAM</h4>
+              <p>Enterprise Asset Management</p>
+            </div>
+            <div class="software-item">
+              <h4>SAP PM</h4>
+              <p>Plant Maintenance</p>
+            </div>
+            <div class="software-item">
+              <h4>Maximo</h4>
+              <p>Asset Management</p>
+            </div>
+            <div class="software-item">
+              <h4>Condition Monitoring</h4>
+              <p>Vibration Analysis SW</p>
+            </div>
+            <div class="software-item">
+              <h4>AutoCAD</h4>
+              <p>Equipment Layouts</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>Safety & Compliance</h3>
+          <ul>
+            <li><strong>Safety Procedures</strong>
+              <ul>
+                <li>Lockout-Tagout (LOTO)</li>
+                <li>Permit to work systems</li>
+                <li>Confined space entry</li>
+                <li>Working at height safety</li>
+              </ul>
+            </li>
+            <li><strong>Regulatory Compliance</strong>
+              <ul>
+                <li>Factory Act requirements</li>
+                <li>Environmental regulations</li>
+                <li>Safety audit procedures</li>
+                <li>Statutory inspections</li>
+              </ul>
+            </li>
+            <li><strong>Risk Management</strong>
+              <ul>
+                <li>Hazard identification</li>
+                <li>Risk assessment methodologies</li>
+                <li>Emergency response planning</li>
+                <li>Disaster management</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Government/PSU Roles Roadmap -->
+      <div class="roadmap-detail" id="govt-roadmap">
+        <div class="roadmap-header">
+          <h2>Government/PSU Career Roadmap</h2>
+          <button class="close-btn"><i class="fas fa-times"></i></button>
+        </div>
+        
+        <div class="roadmap-section">
+          <h3>Examination Strategy</h3>
+          <ul>
+            <li><strong>GATE Preparation</strong>
+              <ul>
+                <li>Complete ME syllabus coverage (Thermodynamics, SOM, Design, etc.)</li>
+                <li>Previous 10-year question analysis</li>
+                <li>Mock test series with time management</li>
+                <li>General Aptitude and Engineering Mathematics focus</li>
+              </ul>
+            </li>
+            <li><strong>ESE (Engineering Services Examination)</strong>
+              <ul>
+                <li>Stage 1: Preliminary exam (objective)</li>
+                <li>Stage 2: Main exam (conventional)</li>
+                <li>Stage 3: Personality test (interview)</li>
+                <li>Special focus on Indian Engineering Standards</li>
+              </ul>
+            </li>
+            <li><strong>Other Exams</strong>
+              <ul>
+                <li>SSC JE (Staff Selection Commission)</li>
+                <li>State PSC Engineering Services</li>
+                <li>RRB JE (Railway Recruitment Board)</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>Major PSUs for Mechanical Engineers</h3>
+          <ul>
+            <li><strong>Oil & Gas Sector</strong>: ONGC, IOCL, HPCL, BPCL, GAIL</li>
+            <li><strong>Power Sector</strong>: NTPC, NHPC, POWERGRID, SJVN</li>
+            <li><strong>Manufacturing Sector</strong>: BHEL, SAIL, HAL, BEL</li>
+            <li><strong>Defense Sector</strong>: DRDO, Indian Ordnance Factories</li>
+            <li><strong>Infrastructure</strong>: NHAI, RVNL, IRCON</li>
+            <li><strong>Space & Nuclear</strong>: ISRO, NPCIL</li>
+          </ul>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>Career Benefits in PSUs</h3>
+          <div class="year-progression">
+            <div class="year-card">
+              <h4>Job Security</h4>
+              <ul>
+                <li>Permanent employment</li>
+                <li>Pension benefits</li>
+                <li>Structured promotions</li>
+                <li>Job stability</li>
+              </ul>
+            </div>
+            <div class="year-card">
+              <h4>Compensation</h4>
+              <ul>
+                <li>Competitive salary (₹10-15 LPA entry)</li>
+                <li>DA, HRA, TA allowances</li>
+                <li>Medical benefits</li>
+                <li>Retirement benefits</li>
+              </ul>
+            </div>
+            <div class="year-card">
+              <h4>Work-Life Balance</h4>
+              <ul>
+                <li>Fixed working hours</li>
+                <li>Generous leave policies</li>
+                <li>Housing facilities</li>
+                <li>Less work pressure</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>Preparation Timeline (4-Year Plan)</h3>
+          <ul>
+            <li><strong>Year 1-2</strong>: Strong foundation in core subjects, basic GATE concepts</li>
+            <li><strong>Year 3</strong>: Advanced topics, join coaching if needed, start test series</li>
+            <li><strong>Year 4</strong>: Intensive preparation, mock tests, interview preparation</li>
+            <li><strong>Post-Graduation</strong>: Direct recruitment or through GATE score</li>
+          </ul>
+        </div>
+
+        <div class="roadmap-section">
+          <h3>Skill Development for Government Roles</h3>
+          <ul>
+            <li><strong>Technical Skills</strong>: Strong fundamentals, Indian Standards knowledge</li>
+            <li><strong>Administrative Skills</strong>: File noting, report writing, office procedures</li>
+            <li><strong>Soft Skills</strong>: Communication, leadership, public dealing</li>
+            <li><strong>Current Affairs</strong>: National and international developments</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>Mech Roadmap</h3>
+        <p>Your comprehensive guide to mechanical engineering career paths. Plan your journey from first year to professional success.</p>
+      </div>
+
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#roles">Career Roles</a></li>
+          <li><a href="#roadmaps">Detailed Roadmaps</a></li>
+          <li><a href="#stats">Statistics</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h3>Top Specializations</h3>
+        <ul>
+          <li><a href="#" class="role-link" data-roadmap="design">Design Engineering</a></li>
+          <li><a href="#" class="role-link" data-roadmap="automotive">Automotive Engineering</a></li>
+          <li><a href="#" class="role-link" data-roadmap="robotics">Robotics Engineering</a></li>
+          <li><a href="#" class="role-link" data-roadmap="manufacturing">Manufacturing Engineering</a></li>
+          <li><a href="#" class="role-link" data-roadmap="govt">Government/PSU Roles</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 Mechanical Engineering Roadmap. Developed by Department of AI and DS, RVSCE, DGL</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Hamburger menu toggle
+      const hamburger = document.getElementById('hamburger');
+      const navMenu = document.getElementById('nav-menu');
+      
+      hamburger.addEventListener('click', function() {
+        navMenu.classList.toggle('active');
+        // Toggle hamburger icon
+        const icon = hamburger.querySelector('i');
+        if (navMenu.classList.contains('active')) {
+          icon.classList.remove('fa-bars');
+          icon.classList.add('fa-times');
+        } else {
+          icon.classList.remove('fa-times');
+          icon.classList.add('fa-bars');
+        }
+      });
+      
+      // Close mobile menu when clicking a link
+      document.querySelectorAll('nav a').forEach(link => {
+        link.addEventListener('click', function() {
+          if (window.innerWidth <= 768) {
+            navMenu.classList.remove('active');
+            const icon = hamburger.querySelector('i');
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+          }
+        });
+      });
+      
+      // Role card click event
+      const roleCards = document.querySelectorAll('.role-card');
+      const roadmapDetails = document.querySelectorAll('.roadmap-detail');
+      const closeButtons = document.querySelectorAll('.close-btn');
+      const roleLinks = document.querySelectorAll('.role-link');
+      
+      // Show roadmap when role card is clicked
+      roleCards.forEach(card => {
+        card.addEventListener('click', function() {
+          const roadmapId = this.getAttribute('data-roadmap') + '-roadmap';
+          
+          // Hide all roadmaps
+          roadmapDetails.forEach(roadmap => {
+            roadmap.classList.remove('active');
+          });
+          
+          // Show selected roadmap
+          const selectedRoadmap = document.getElementById(roadmapId);
+          if (selectedRoadmap) {
+            selectedRoadmap.classList.add('active');
+            selectedRoadmap.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+      
+      // Role links in footer
+      roleLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          const roadmapId = this.getAttribute('data-roadmap') + '-roadmap';
+          
+          // Hide all roadmaps
+          roadmapDetails.forEach(roadmap => {
+            roadmap.classList.remove('active');
+          });
+          
+          // Show selected roadmap
+          const selectedRoadmap = document.getElementById(roadmapId);
+          if (selectedRoadmap) {
+            selectedRoadmap.classList.add('active');
+            selectedRoadmap.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+      
+      // Close roadmap when close button is clicked
+      closeButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          const roadmap = this.closest('.roadmap-detail');
+          roadmap.classList.remove('active');
+        });
+      });
+      
+      // Navigation smooth scrolling
+      document.querySelectorAll('nav a').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          
+          const targetId = this.getAttribute('href');
+          if (targetId.startsWith('#')) {
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+              window.scrollTo({
+                top: targetElement.offsetTop - 80,
+                behavior: 'smooth'
+              });
+            }
+          }
+        });
+      });
+
+      // Highlight active roadmap when coming from footer links
+      const urlHash = window.location.hash;
+      if (urlHash && urlHash.includes('-roadmap')) {
+        const roadmapElement = document.querySelector(urlHash);
+        if (roadmapElement) {
+          roadmapDetails.forEach(roadmap => {
+            roadmap.classList.remove('active');
+          });
+          roadmapElement.classList.add('active');
+          setTimeout(() => {
+            roadmapElement.scrollIntoView({ behavior: 'smooth' });
+          }, 100);
+        }
+      }
+      
+      // Close mobile menu when clicking outside
+      document.addEventListener('click', function(event) {
+        const isClickInsideNav = navMenu.contains(event.target);
+        const isClickOnHamburger = hamburger.contains(event.target);
+        
+        if (!isClickInsideNav && !isClickOnHamburger && navMenu.classList.contains('active')) {
+          navMenu.classList.remove('active');
+          const icon = hamburger.querySelector('i');
+          icon.classList.remove('fa-times');
+          icon.classList.add('fa-bars');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
